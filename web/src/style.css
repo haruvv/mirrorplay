@@ -54,7 +54,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 [data-mode="home"] .help-btn { position: fixed; top: max(16px, env(safe-area-inset-top)); right: clamp(14px, 3vw, 32px); }
 [data-mode="home"] .search { height: 64px; }
 .app[data-mode="home"] { justify-content: center; padding-bottom: 12vh; }
-[data-mode="player"] .intro, [data-mode="player"] .recent, [data-mode="home"] .stage { display: none; }
+[data-mode="player"] .intro, [data-mode="player"] .recent, [data-mode="player"] .features, [data-mode="home"] .stage { display: none; }
 
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; letter-spacing: 0.01em; view-transition-name: brand; }
 .brand-mark, .intro-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--grad); box-shadow: 0 6px 20px -6px rgba(255, 77, 107, 0.6); }
