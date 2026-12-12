@@ -45,6 +45,25 @@
         <button class="icon-btn help-btn" id="helpBtn" aria-label="ショートカット一覧" title="ショートカット (?)">?</button>
       </header>
 
+      <!-- 機能紹介 -->
+      <section class="features" id="features">
+        <div class="feature spot">
+          <div class="f-art f-mirror" aria-hidden="true"><span></span><span></span></div>
+          <h3>左右反転</h3>
+          <p>鏡に映したように左右を入れ替えます。振り付けをそのまま真似できます。</p>
+        </div>
+        <div class="feature spot">
+          <div class="f-art f-slow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <h3>スロー再生</h3>
+          <p>0.25倍から2倍まで、0.05刻みで速度を変えられます。</p>
+        </div>
+        <div class="feature spot">
+          <div class="f-art f-loop" aria-hidden="true"><b></b></div>
+          <h3>区間リピート</h3>
+          <p>練習したい部分だけをくり返し再生できます。</p>
+        </div>
+      </section>
+
       <!-- 最近見た動画 -->
       <section class="recent" id="recentWrap" hidden>
         <div class="recent-head">
@@ -56,6 +75,7 @@
 
       <!-- プレイヤー -->
       <section class="stage" id="stage" aria-label="プレイヤー">
+        <div class="ambient" id="ambient" aria-hidden="true"><img id="ambientImg" alt="" /></div>
         <div class="video-shell" id="shell">
           <div class="video-flip" id="flip">
             <div id="player"></div>
@@ -119,6 +139,18 @@
               </div>
             </div>
           </div>
+        </div>
+
+        <div class="meta" id="meta">
+          <div class="meta-main">
+            <h2 class="meta-title" id="vTitle">読み込み中…</h2>
+            <p class="meta-author" id="vAuthor"></p>
+          </div>
+          <div class="chips" id="chips"></div>
+          <a class="yt-link" id="ytLink" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+            YouTubeで開く
+          </a>
         </div>
 
         <div class="fine" id="fine">

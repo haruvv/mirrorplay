@@ -87,6 +87,14 @@ function transition(fn: () => void) {
 }
 
 // ===== 最近見た動画 =====
+function timeAgo(at: number): string {
+  const s = (Date.now() - at) / 1000;
+  if (s < 60) return "たった今";
+  if (s < 3600) return `${Math.floor(s / 60)}分前`;
+  if (s < 86400) return `${Math.floor(s / 3600)}時間前`;
+  if (s < 86400 * 30) return `${Math.floor(s / 86400)}日前`;
+  return new Date(at).toLocaleDateString("ja-JP");
+}
 interface Recent { id: string; title: string; at: number }
 const RECENT_KEY = "mirror.recent.v1";
 const loadRecent = (): Recent[] => {
@@ -109,15 +117,26 @@ function renderRecent() {
     li.style.setProperty("--i", String(i));
     const b = document.createElement("button");
     b.className = "card";
+    b.classList.add("spot");
+    const thumb = document.createElement("div");
+    thumb.className = "card-thumb";
     const img = document.createElement("img");
     img.src = thumbUrl(r.id);
     img.alt = "";
     img.loading = "lazy";
     img.onerror = () => img.classList.add("broken");
+    const play = document.createElement("span");
+    play.className = "card-play";
+    play.innerHTML = `<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg>`;
+    thumb.append(img, play);
     const t = document.createElement("div");
     t.className = "card-title";
     t.textContent = r.title || "読み込み中…";
-    b.append(img, t);
+    const when = document.createElement("span");
+    when.className = "card-time";
+    when.textContent = timeAgo(r.at);
+    t.append(when);
+    b.append(thumb, t);
     b.addEventListener("click", () => openVideo(r.id));
     li.append(b);
     ul.append(li);
@@ -126,6 +145,59 @@ function renderRecent() {
 $("clearRecent").addEventListener("click", () => {
   localStorage.removeItem(RECENT_KEY);
   renderRecent();
+});
+
+// ===== 動画情報・アンビエント・状態チップ =====
+const ambient = $("ambient");
+const ambientImg = $<HTMLImageElement>("ambientImg");
+function setAmbient(id: string) {
+  ambientImg.classList.remove("on");
+  const tryLoad = (q: string, next?: string) => {
+    ambientImg.onload = () => {
+      // maxres が無い動画は 120px のダミー画像が返るので次の画質へ
+      if (ambientImg.naturalWidth < 200 && next) return tryLoad(next);
+      ambientImg.classList.add("on");
+    };
+    ambientImg.onerror = () => next && tryLoad(next);
+    ambientImg.src = `https://i.ytimg.com/vi/${id}/${q}.jpg`;
+  };
+  tryLoad("maxresdefault", "hqdefault");
+  ($("ytLink") as HTMLAnchorElement).href = `https://www.youtube.com/watch?v=${id}`;
+  $("vTitle").textContent = loadRecent().find((r) => r.id === id)?.title || "読み込み中…";
+  $("vAuthor").textContent = "";
+}
+function setMeta(title?: string, author?: string) {
+  if (title) $("vTitle").textContent = title;
+  if (author != null) $("vAuthor").textContent = author;
+}
+let chipsKey = "";
+function renderChips() {
+  const items: string[] = [];
+  if (mirrored) items.push("左右反転");
+  if (rate !== 1) items.push(`${fmtRate(rate)} 再生`);
+  if (loopA != null && loopB != null) items.push(`リピート ${fmt(loopA)}–${fmt(loopB)}`);
+  const key = items.join("|");
+  if (key === chipsKey) return;
+  const prev = new Set(chipsKey.split("|"));
+  chipsKey = key;
+  const box = $("chips");
+  box.innerHTML = "";
+  for (const t of items) {
+    const el = document.createElement("span");
+    el.className = "chip";
+    if (prev.has(t)) el.style.animation = "none";
+    el.textContent = t;
+    box.append(el);
+  }
+}
+
+// カーソル追従の光
+document.addEventListener("pointermove", (e) => {
+  const el = (e.target as HTMLElement).closest?.(".spot") as HTMLElement | null;
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+  el.style.setProperty("--my", `${e.clientY - r.top}px`);
 });
 
 // ===== URL（共有用の状態） =====
@@ -140,6 +212,8 @@ function stateToQuery(): string {
 }
 let urlTimer = 0;
 function syncUrl() {
+  renderChips();
+  ambient.classList.toggle("flip", mirrored);
   clearTimeout(urlTimer);
   urlTimer = window.setTimeout(() => history.replaceState({ v: videoId }, "", stateToQuery()), 300);
 }
@@ -197,7 +271,9 @@ function onState(s: number) {
   }
   duration = player?.getDuration() || duration;
   durEl.textContent = fmt(duration);
-  const title = player?.getVideoData?.().title;
+  const data = player?.getVideoData?.();
+  const title = data?.title;
+  if (title) setMeta(title, data?.author);
   if (title && videoId) {
     saveRecent(videoId, title);
     document.title = `${title}｜MirrorPlay`;
@@ -226,6 +302,7 @@ async function openVideo(id: string, opts: { start?: number; push?: boolean } = 
     duration = 0;
     baseT = opts.start ?? 0;
     clearLoop(false);
+    setAmbient(id);
     shell.classList.add("awaiting");
     shell.classList.remove("show-hint");
   }
@@ -692,4 +769,5 @@ addEventListener("popstate", () => fromLocation(false));
 
 renderRate();
 renderRecent();
+document.querySelectorAll(".feature").forEach((f) => f.classList.add("spot"));
 fromLocation(false);
