@@ -41,7 +41,7 @@ struct PlayerScreen: View {
                 .frame(maxWidth: min(max(videoWidth, 360), 760))
         }
         .padding(.horizontal, 16)
-        .padding(.top, 12)
+        .padding(.top, Platform.topInset)
     }
 
     // MARK: iPhone 横向き：動画を最大化して右にコンパクトな操作列

@@ -82,3 +82,12 @@ enum TimeFormat {
         return String(format: "%.2f×", r)
     }
 }
+
+enum Platform {
+    /// Mac はタイトルバーを隠しているので信号機ボタンのぶん下げる
+    #if os(macOS)
+    static let topInset: CGFloat = 34
+    #else
+    static let topInset: CGFloat = 12
+    #endif
+}
