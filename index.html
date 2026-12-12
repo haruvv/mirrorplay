@@ -18,6 +18,15 @@
     <div class="bg-glow" aria-hidden="true"></div>
 
     <main class="app" id="app" data-mode="home">
+      <!-- イントロ -->
+      <section class="intro" id="intro">
+        <span class="intro-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3v18" stroke-dasharray="2 2.4"/><path d="M9 7 4 12l5 5V7Z"/><path d="m15 7 5 5-5 5V7Z" class="ghost"/></svg>
+        </span>
+        <h1 class="hero"><span>反転して、</span><span>ゆっくり。</span></h1>
+        <p class="lead">YouTubeのURLを貼るだけ。ダウンロードなしで、<br class="pc" />左右反転・スロー再生・区間リピート。</p>
+      </section>
+
       <!-- 入力 -->
       <header class="top">
         <button class="brand" id="brand" aria-label="ホームへ">
@@ -40,19 +49,13 @@
         <button class="icon-btn help-btn" id="helpBtn" aria-label="ショートカット一覧" title="ショートカット (?)">?</button>
       </header>
 
-      <!-- ホーム -->
-      <section class="home" id="home">
-        <h1 class="hero">
-          <span>反転して、</span><span>ゆっくり。</span>
-        </h1>
-        <p class="lead">YouTubeのURLを貼るだけ。ダウンロードなしで、左右反転・スロー再生・区間リピート。</p>
-        <div class="recent" id="recentWrap" hidden>
-          <div class="recent-head">
-            <h2>最近見た動画</h2>
-            <button class="text-btn" id="clearRecent">消去</button>
-          </div>
-          <ul class="recent-list" id="recent"></ul>
+      <!-- 最近見た動画 -->
+      <section class="recent" id="recentWrap" hidden>
+        <div class="recent-head">
+          <h2>最近見た動画</h2>
+          <button class="text-btn" id="clearRecent">消去</button>
         </div>
+        <ul class="recent-list" id="recent"></ul>
       </section>
 
       <!-- プレイヤー -->
