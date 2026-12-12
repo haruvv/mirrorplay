@@ -1,13 +1,16 @@
 :root {
-  --bg: #0b0b0f;
+  --bg: #000000;
   --panel: rgba(255, 255, 255, 0.06);
   --panel-strong: rgba(255, 255, 255, 0.1);
   --line: rgba(255, 255, 255, 0.09);
-  --text: #f4f4f6;
-  --sub: rgba(244, 244, 246, 0.56);
-  --accent: #ff4d6b;
-  --accent2: #ff8a5c;
-  --grad: linear-gradient(135deg, var(--accent), var(--accent2));
+  --text: #f8fafc;
+  --sub: #94a3b8;
+  --accent: #e11d48;
+  --accent2: #fb7185;
+  --on-accent: #ffffff;
+  --surface: #0c0c0d;
+  --surface-2: #141417;
+  --grad: linear-gradient(135deg, var(--accent), #f43f5e);
   --radius: 22px;
   /* ヌルッと感の要：オーバーシュートのない滑らかな減速と、ほんの少し弾むスプリング */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -21,7 +24,7 @@ html, body { margin: 0; height: 100%; overflow-x: clip; }
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  font-family: "Inter", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", system-ui, sans-serif;
   font-feature-settings: "palt";
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -33,8 +36,8 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .bg-glow {
   position: fixed; inset: -20vmax; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(40vmax 30vmax at 20% 10%, rgba(255, 106, 92, 0.16), transparent 70%),
-    radial-gradient(40vmax 30vmax at 85% 30%, rgba(255, 184, 107, 0.1), transparent 70%);
+    radial-gradient(40vmax 30vmax at 20% 10%, rgb(225 29 72 / 0.16), transparent 70%),
+    radial-gradient(40vmax 30vmax at 85% 30%, rgb(251 113 133 / 0.1), transparent 70%);
   filter: blur(20px);
   animation: drift 24s var(--ease) infinite alternate;
 }
@@ -58,7 +61,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 [data-mode="player"] .intro, [data-mode="player"] .recent, [data-mode="player"] .features, [data-mode="home"] .stage { display: none; }
 
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; letter-spacing: 0.01em; view-transition-name: brand; }
-.brand-mark, .intro-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--grad); box-shadow: 0 6px 20px -6px rgba(255, 77, 107, 0.6); }
+.brand-mark, .intro-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--grad); box-shadow: 0 6px 20px -6px rgb(225 29 72 / 0.6); }
 .brand-mark svg { width: 24px; height: 24px; }
 .logo { stroke: none; }
 .logo-solid { fill: #fff; }
@@ -73,10 +76,10 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .search {
   flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px;
   height: 50px; padding: 0 6px 0 16px; border-radius: 999px;
-  background: #17171d; border: 1px solid var(--line);
+  background: var(--surface-2); border: 1px solid var(--line);
   transition: height 0.6s var(--ease), width 0.6s var(--ease), border-color 0.3s, box-shadow 0.4s var(--ease), background 0.3s;
 }
-.search:focus-within { border-color: rgba(255, 140, 110, 0.55); box-shadow: 0 0 0 6px rgba(255, 106, 92, 0.12), 0 20px 50px -20px rgba(255, 106, 92, 0.4); background: #1c1c23; }
+.search:focus-within { border-color: rgb(251 113 133 / 0.55); box-shadow: 0 0 0 6px rgb(225 29 72 / 0.12), 0 20px 50px -20px rgb(225 29 72 / 0.4); background: #1a1a1f; }
 .search.shake { animation: shake 0.45s var(--ease); }
 @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 .search-icon { color: var(--sub); flex: none; }
@@ -84,9 +87,9 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .search input::placeholder { color: var(--sub); }
 .paste { padding: 8px 14px; border-radius: 999px; color: var(--sub); font-size: 14px; transition: background 0.25s, color 0.25s, transform 0.3s var(--spring); }
 .paste:hover { background: var(--panel); color: var(--text); }
-.go { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--grad); color: #1a0d0a; flex: none; transition: transform 0.35s var(--spring), box-shadow 0.3s; }
+.go { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--grad); color: var(--on-accent); flex: none; transition: transform 0.35s var(--spring), box-shadow 0.3s; }
 [data-mode="home"] .go { width: 50px; height: 50px; }
-.go:hover { transform: scale(1.06); box-shadow: 0 8px 24px -8px rgba(255, 106, 92, 0.8); }
+.go:hover { transform: scale(1.06); box-shadow: 0 8px 24px -8px rgb(225 29 72 / 0.8); }
 button:active { transform: scale(0.92); }
 
 /* ===== ホーム ===== */
@@ -190,9 +193,9 @@ button:active { transform: scale(0.92); }
 }
 .toggle svg { width: 19px; height: 19px; transition: transform 0.6s var(--spring); }
 .toggle:hover { color: var(--text); }
-.toggle[aria-pressed="true"] { color: #1a0d0a; background: var(--grad); box-shadow: 0 8px 22px -10px rgba(255, 106, 92, 0.9); }
+.toggle[aria-pressed="true"] { color: var(--on-accent); background: var(--grad); box-shadow: 0 8px 22px -10px rgb(225 29 72 / 0.9); }
 #mirror[aria-pressed="true"] svg { transform: scaleX(-1); }
-.toggle.armed { color: var(--text); border-color: rgba(255, 140, 110, 0.6); }
+.toggle.armed { color: var(--text); border-color: rgb(251 113 133 / 0.6); }
 
 /* 速度セグメント（ぬるっと動くピル） */
 .speed { position: relative; padding: 4px; border-radius: 14px; background: var(--panel); gap: 0; }
@@ -216,7 +219,7 @@ button:active { transform: scale(0.92); }
 .seek-buffer, .seek-fill, .seek-loop { position: absolute; top: 0; bottom: 0; left: 0; border-radius: inherit; transform-origin: left; }
 .seek-buffer { width: 100%; background: rgba(255, 255, 255, 0.16); transform: scaleX(0); transition: transform 0.6s var(--ease); }
 .seek-fill { width: 100%; background: var(--grad); transform: scaleX(0); }
-.seek-loop { background: rgba(255, 184, 107, 0.28); opacity: 0; transition: opacity 0.3s; }
+.seek-loop { background: rgb(251 113 133 / 0.28); opacity: 0; transition: opacity 0.3s; }
 .has-loop .seek-loop { opacity: 1; }
 .seek-thumb {
   position: absolute; top: 50%; left: 0; width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; border-radius: 50%;
@@ -343,7 +346,7 @@ body::after {
 .chip {
   display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px; border-radius: 999px;
   font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums;
-  background: rgba(255, 77, 107, 0.14); color: #ffb3bf; border: 1px solid rgba(255, 77, 107, 0.3);
+  background: rgb(225 29 72 / 0.14); color: #fecdd3; border: 1px solid rgb(225 29 72 / 0.3);
   animation: chipIn 0.5s var(--spring) both;
 }
 .chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor; }
@@ -388,8 +391,8 @@ body::after {
 .f-slow i:nth-child(4) { animation-delay: 0.45s; } .f-slow i:nth-child(5) { animation-delay: 0.6s; }
 @keyframes wave { 0%, 100% { transform: scaleY(0.35); opacity: 0.5; } 50% { transform: scaleY(1); opacity: 1; } }
 /* リピート：区間の中を点が往復 */
-.f-loop::before { content: ""; position: absolute; left: 16px; right: 16px; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: linear-gradient(90deg, rgba(255,255,255,.15) 25%, rgba(255, 138, 92, 0.5) 25% 75%, rgba(255,255,255,.15) 75%); }
-.f-loop b { position: absolute; top: 50%; left: 25%; width: 12px; height: 12px; margin: -6px 0 0 4px; border-radius: 50%; background: #fff; box-shadow: 0 0 14px rgba(255, 138, 92, 0.9); animation: loop 2.2s linear infinite; }
+.f-loop::before { content: ""; position: absolute; left: 16px; right: 16px; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: linear-gradient(90deg, rgba(255,255,255,.15) 25%, rgb(251 113 133 / 0.5) 25% 75%, rgba(255,255,255,.15) 75%); }
+.f-loop b { position: absolute; top: 50%; left: 25%; width: 12px; height: 12px; margin: -6px 0 0 4px; border-radius: 50%; background: #fff; box-shadow: 0 0 14px rgb(251 113 133 / 0.9); animation: loop 2.2s linear infinite; }
 @keyframes loop { from { left: 23%; } to { left: 71%; } }
 
 /* 履歴カード */
@@ -471,7 +474,7 @@ button, a, .seek, .tap-layer { touch-action: manipulation; }
 /* 読み込み中は光が流れるスケルトンを表示 */
 .skeleton {
   position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0;
-  background: linear-gradient(100deg, #111116 30%, #1d1d25 50%, #111116 70%) 0 0 / 200% 100%;
+  background: linear-gradient(100deg, #0c0c0d 30%, #18181c 50%, #0c0c0d 70%) 0 0 / 200% 100%;
   transition: opacity 0.5s var(--ease);
 }
 .loading .skeleton { opacity: 1; animation: shimmer 1.4s linear infinite; }
