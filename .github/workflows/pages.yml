@@ -1,10 +1,9 @@
 name: GitHub Pages に公開
-# 公開はまだしない方針なので、今は手動実行のときだけ動かす。
-# 自動公開にするときは下の push を有効にする（web/ を変えたときだけ動く）。
+# web/ を変えて main に push すると自動で公開される
 on:
-  # push:
-  #   branches: [main]
-  #   paths: ["web/**", ".github/workflows/pages.yml"]
+  push:
+    branches: [main]
+    paths: ["web/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,6 +21,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json }
+      - uses: actions/configure-pages@v5
+        with: { enablement: true }
       - run: npm ci
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
