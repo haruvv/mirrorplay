@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#000000">
+  <title>MirrorPlay</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div id="ambient" aria-hidden="true"><img id="ambient-img" alt=""></div>
+
+  <!-- ホーム -->
+  <main id="home" class="screen">
+    <section class="hero">
+      <div class="logo" aria-hidden="true">
+        <div class="logo-inner">
+          <span class="tri tri-ghost">▶</span><span class="bar"></span><span class="tri">▶</span>
+        </div>
+      </div>
+      <h1>MirrorPlay</h1>
+      <p class="tagline">YouTube を左右反転・スロー再生。<br>ダンスや楽器の練習に。</p>
+    </section>
+
+    <form class="url-field prominent" data-url-form>
+      <span class="url-icon" aria-hidden="true">🔗</span>
+      <input type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+             placeholder="YouTube のURLを貼り付け" aria-label="YouTube のURL">
+      <button type="button" class="url-clear" aria-label="入力を消す" hidden>✕</button>
+      <button type="submit" class="url-go" aria-label="開く" hidden>→</button>
+      <button type="button" class="url-paste" aria-label="クリップボードから貼り付け">貼り付け</button>
+    </form>
+
+    <section id="recent" class="recent" hidden>
+      <h2>最近の動画</h2>
+      <div id="recent-grid" class="recent-grid"></div>
+    </section>
+  </main>
+
+  <!-- 再生画面 -->
+  <main id="player-screen" class="screen" hidden>
+    <div class="top-bar">
+      <button class="icon-btn" id="btn-back" aria-label="ホームに戻る" title="ホームに戻る">‹</button>
+      <form class="url-field" data-url-form>
+        <span class="url-icon" aria-hidden="true">🔗</span>
+        <input type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="YouTube のURLを貼り付け" aria-label="YouTube のURL">
+        <button type="button" class="url-clear" aria-label="入力を消す" hidden>✕</button>
+        <button type="submit" class="url-go" aria-label="開く" hidden>→</button>
+        <button type="button" class="url-paste" aria-label="クリップボードから貼り付け">貼り付け</button>
+      </form>
+      <button class="icon-btn" id="btn-help" aria-label="ショートカット一覧 (?)" title="ショートカット (?)">⌨</button>
+    </div>
+
+    <div class="video-card" id="video-card">
+      <div id="stage"></div>
+      <div class="video-overlay" id="gesture-layer" tabindex="-1"></div>
+      <div class="spinner" id="spinner" aria-label="読み込み中"></div>
+      <div class="error" id="error" hidden>
+        <div class="error-icon">⚠︎</div>
+        <p id="error-text"></p>
+        <a id="error-link" class="pill-link" target="_blank" rel="noopener">YouTubeで開く ↗</a>
+      </div>
+      <div class="flash" id="flash" hidden></div>
+      <div class="center-icon" id="center-icon" hidden></div>
+      <div class="drag-label" id="drag-label" hidden></div>
+    </div>
+
+    <section class="panel glass">
+      <div class="title" id="title"></div>
+
+      <div class="scrubber" id="scrubber" role="slider" tabindex="0" aria-label="再生位置">
+        <div class="track">
+          <div class="loop-range" id="loop-range" hidden></div>
+          <div class="progress" id="progress"></div>
+        </div>
+        <div class="knob" id="knob"></div>
+      </div>
+      <div class="times"><span id="time-cur">0:00</span><span id="time-left">-0:00</span></div>
+
+      <div class="controls">
+        <button class="loop-btn" id="btn-loop" title="A-Bループ（押すたびに A地点 → B地点 → 解除）">⟲ <span id="loop-label">A</span></button>
+        <span class="spacer"></span>
+        <button class="icon-btn" id="btn-back5" aria-label="5秒戻る" title="5秒戻る (←)">−5</button>
+        <button class="play-btn" id="btn-play" aria-label="再生" title="再生 (Space)"><span id="play-icon">▶</span></button>
+        <button class="icon-btn" id="btn-fwd5" aria-label="5秒進む" title="5秒進む (→)">+5</button>
+        <span class="spacer"></span>
+        <button class="icon-btn mirror-btn" id="btn-mirror" aria-label="左右反転 (M)" title="左右反転 (M)">⇋</button>
+      </div>
+
+      <div class="speed" id="speed" role="radiogroup" aria-label="再生速度">
+        <div class="speed-pill" id="speed-pill"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="help">
+    <h2>キーボードショートカット</h2>
+    <table id="help-table"></table>
+    <form method="dialog"><button class="pill-link">閉じる</button></form>
+  </dialog>
+</body>
+</html>

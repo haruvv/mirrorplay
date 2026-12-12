@@ -31,6 +31,20 @@ YouTube の動画を **ダウンロードせずに** 左右反転・スロー再
 
 動作環境：macOS 14 / iOS 17 / iPadOS 17 以降
 
+## Web版（`web/`）
+
+アプリと同じ機能（反転・速度・A-Bループ・ジェスチャー・履歴・ショートカット）をブラウザで使える版。ビルド不要の HTML/CSS/JS だけ。
+
+```sh
+cd web
+python3 -m http.server 8765
+# → http://localhost:8765 を開く
+```
+
+- `file://` で直接開くと YouTube の埋め込みが動かないので、必ず http(s) で配信する
+- `?v=動画ID&t=秒` 付きの URL で開くとその動画から始まる（共有用）
+- 静的ファイルなので GitHub Pages や Cloudflare Pages にそのまま置ける
+
 ## しくみ
 
 - 公式 **YouTube IFrame Player API** を `WKWebView` で埋め込んでいるだけ（動画ファイルは保存しない）
