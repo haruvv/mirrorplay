@@ -542,12 +542,18 @@ $("tapLayer").addEventListener("pointerup", (e) => {
   const coarse = e.pointerType !== "mouse";
   tapTimer = window.setTimeout(() => {
     // 全画面のタッチ操作では、まずコントロールを出す
-    if (coarse && shell.classList.contains("fs") && shell.classList.contains("idle")) bumpIdle();
+    if (coarse && (shell.classList.contains("fs") || landscapeMQ.matches) && shell.classList.contains("idle")) bumpIdle();
     else togglePlay();
   }, 280);
 });
 
 // ===== 全画面 =====
+// スマホ横向きでは自動で映像を画面いっぱいにする（CSS側で切替）
+const landscapeMQ = matchMedia("(max-height: 500px) and (orientation: landscape)");
+landscapeMQ.addEventListener("change", () => {
+  bumpIdle();
+  setTimeout(layoutPill, 60);
+});
 function toggleFullscreen() {
   const el = shell as HTMLElement & { webkitRequestFullscreen?: () => void };
   const d = document as Document & { webkitFullscreenElement?: Element; webkitExitFullscreen?: () => void };
