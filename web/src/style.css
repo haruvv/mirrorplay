@@ -5,8 +5,8 @@
   --line: rgba(255, 255, 255, 0.09);
   --text: #f4f4f6;
   --sub: rgba(244, 244, 246, 0.56);
-  --accent: #ff6a5c;
-  --accent2: #ffb86b;
+  --accent: #ff4d6b;
+  --accent2: #ff8a5c;
   --grad: linear-gradient(135deg, var(--accent), var(--accent2));
   --radius: 22px;
   /* ヌルッと感の要：オーバーシュートのない滑らかな減速と、ほんの少し弾むスプリング */
@@ -57,9 +57,11 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 [data-mode="player"] .intro, [data-mode="player"] .recent, [data-mode="home"] .stage { display: none; }
 
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; letter-spacing: 0.01em; view-transition-name: brand; }
-.brand-mark, .intro-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--grad); color: #1a0d0a; box-shadow: 0 6px 20px -6px rgba(255, 106, 92, 0.6); }
-.brand-mark svg { width: 20px; height: 20px; }
-.ghost { opacity: 0.45; }
+.brand-mark, .intro-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--grad); box-shadow: 0 6px 20px -6px rgba(255, 77, 107, 0.6); }
+.brand-mark svg { width: 24px; height: 24px; }
+.logo { stroke: none; }
+.logo-solid { fill: #fff; }
+.logo-ghost { fill: none; stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; opacity: 0.7; }
 .brand-text { font-size: 18px; }
 
 /* ページ切替は View Transitions で要素ごとにモーフィング */
@@ -91,10 +93,9 @@ button:active { transform: scale(0.92); }
 /* ===== ホーム ===== */
 .intro { text-align: center; margin-bottom: 32px; }
 .intro-mark { width: 64px; height: 64px; border-radius: 20px; margin: 0 auto 26px; view-transition-name: brand; animation: rise 0.9s var(--ease) both; }
-.intro-mark svg { width: 34px; height: 34px; }
-.hero { margin: 0 0 14px; font-size: clamp(38px, 7vw, 72px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 800; }
+.intro-mark svg { width: 42px; height: 42px; }
+.hero { margin: 0 0 12px; font-size: clamp(36px, 6vw, 60px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 800; }
 .hero span { display: inline-block; animation: rise 1s var(--ease) both; }
-.hero span:nth-child(2) { animation-delay: 0.08s; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); filter: blur(8px); } }
 .lead { color: var(--sub); font-size: 15px; line-height: 1.7; max-width: 520px; margin: 0 auto; animation: rise 1s 0.15s var(--ease) both; }
 @media (max-width: 760px) { br.pc { display: none; } }

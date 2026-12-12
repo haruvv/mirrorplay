@@ -7,12 +7,12 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Mirror" />
-    <meta name="description" content="YouTube動画を反転・スロー再生。ダンスや楽器の練習に。" />
+    <meta name="apple-mobile-web-app-title" content="MirrorPlay" />
+    <meta name="description" content="YouTubeの動画を左右反転・スロー再生できます。ダンスや楽器の練習に。" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./icon.svg" />
-    <title>Mirror — YouTubeを反転・スロー再生</title>
+    <title>MirrorPlay｜YouTubeを反転・スロー再生</title>
   </head>
   <body>
     <div class="bg-glow" aria-hidden="true"></div>
@@ -20,26 +20,22 @@
     <main class="app" id="app" data-mode="home">
       <!-- イントロ -->
       <section class="intro" id="intro">
-        <span class="intro-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 3v18" stroke-dasharray="2 2.4"/><path d="M9 7 4 12l5 5V7Z"/><path d="m15 7 5 5-5 5V7Z" class="ghost"/></svg>
-        </span>
-        <h1 class="hero"><span>反転して、</span><span>ゆっくり。</span></h1>
-        <p class="lead">YouTubeのURLを貼るだけ。ダウンロードなしで、<br class="pc" />左右反転・スロー再生・区間リピート。</p>
+        <span class="intro-mark" aria-hidden="true"><svg viewBox="0 0 24 24" class="logo"><path d="M13.2 5.8 20.4 12l-7.2 6.2Z" class="logo-solid"/><path d="M10.8 5.8 3.6 12l7.2 6.2Z" class="logo-ghost"/></svg></span>
+        <h1 class="hero"><span>MirrorPlay</span></h1>
+        <p class="lead">YouTubeの動画を左右反転・スロー再生できます。<br class="pc" />ダンスや楽器の練習に。</p>
       </section>
 
       <!-- 入力 -->
       <header class="top">
         <button class="brand" id="brand" aria-label="ホームへ">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 3v18" stroke-dasharray="2 2.4"/><path d="M9 7 4 12l5 5V7Z"/><path d="m15 7 5 5-5 5V7Z" class="ghost"/></svg>
-          </span>
-          <span class="brand-text">Mirror</span>
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" class="logo"><path d="M13.2 5.8 20.4 12l-7.2 6.2Z" class="logo-solid"/><path d="M10.8 5.8 3.6 12l7.2 6.2Z" class="logo-ghost"/></svg></span>
+          <span class="brand-text">MirrorPlay</span>
         </button>
 
         <form class="search" id="search" autocomplete="off">
           <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-.5.5"/><path d="M14 10a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l.5-.5"/></svg>
           <input id="url" type="text" inputmode="url" enterkeyhint="go" spellcheck="false"
-                 placeholder="YouTubeのURLを貼り付け" aria-label="YouTubeのURL" />
+                 placeholder="YouTubeのURLを入力" aria-label="YouTubeのURL" />
           <button type="button" class="paste" id="paste">貼り付け</button>
           <button type="submit" class="go" id="go" aria-label="開く">
             <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -52,8 +48,8 @@
       <!-- 最近見た動画 -->
       <section class="recent" id="recentWrap" hidden>
         <div class="recent-head">
-          <h2>最近見た動画</h2>
-          <button class="text-btn" id="clearRecent">消去</button>
+          <h2>履歴</h2>
+          <button class="text-btn" id="clearRecent">すべて削除</button>
         </div>
         <ul class="recent-list" id="recent"></ul>
       </section>
@@ -103,18 +99,18 @@
 
               <div class="group">
                 <button class="toggle" id="mirror" aria-pressed="false" title="左右反転 (M)">
-                  <svg viewBox="0 0 24 24"><path d="M12 3v18" stroke-dasharray="2 2.4"/><path d="M9 7 4 12l5 5V7Z"/><path d="m15 7 5 5-5 5V7Z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M13.2 5.8 20.4 12l-7.2 6.2Z" fill="currentColor"/><path d="M10.8 5.8 3.6 12l7.2 6.2Z"/></svg>
                   <span>反転</span>
                 </button>
-                <button class="toggle" id="loop" aria-pressed="false" title="区間リピート (A / B で始点・終点)">
+                <button class="toggle" id="loop" aria-pressed="false" title="区間リピート（A：開始位置 / B：終了位置）">
                   <svg viewBox="0 0 24 24"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>
-                  <span id="loopLabel">A-B</span>
+                  <span id="loopLabel">リピート</span>
                 </button>
                 <button class="icon-btn" id="mute" aria-label="ミュート" title="ミュート (U)">
                   <svg viewBox="0 0 24 24" class="i-vol"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>
                   <svg viewBox="0 0 24 24" class="i-muted"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m17 9 5 6M22 9l-5 6"/></svg>
                 </button>
-                <button class="icon-btn" id="share" aria-label="この設定で共有" title="この設定のURLをコピー">
+                <button class="icon-btn" id="share" aria-label="リンクをコピー" title="今の設定でリンクをコピー">
                   <svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
                 </button>
                 <button class="icon-btn" id="fs" aria-label="全画面" title="全画面 (F)">
@@ -126,7 +122,7 @@
         </div>
 
         <div class="fine" id="fine">
-          <label for="rate">微調整</label>
+          <label for="rate">速度</label>
           <input type="range" id="rate" min="0.25" max="2" step="0.05" value="1" />
           <output id="rateOut">1.00×</output>
         </div>
@@ -141,17 +137,17 @@
         <dl class="keys">
           <dt><kbd>Space</kbd> / <kbd>K</kbd></dt><dd>再生 / 一時停止</dd>
           <dt><kbd>M</kbd></dt><dd>左右反転</dd>
-          <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>5秒 戻る / 進む</dd>
-          <dt><kbd>J</kbd> <kbd>L</kbd></dt><dd>10秒 戻る / 進む</dd>
-          <dt><kbd>,</kbd> <kbd>.</kbd></dt><dd>1秒 戻る / 進む</dd>
-          <dt><kbd>↓</kbd> <kbd>↑</kbd> / <kbd>[</kbd> <kbd>]</kbd></dt><dd>速度 遅く / 速く</dd>
+          <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>5秒戻る / 進む</dd>
+          <dt><kbd>J</kbd> <kbd>L</kbd></dt><dd>10秒戻る / 進む</dd>
+          <dt><kbd>,</kbd> <kbd>.</kbd></dt><dd>1秒戻る / 進む</dd>
+          <dt><kbd>↓</kbd> <kbd>↑</kbd> / <kbd>[</kbd> <kbd>]</kbd></dt><dd>速度を下げる / 上げる</dd>
           <dt><kbd>1</kbd>〜<kbd>7</kbd></dt><dd>速度プリセット</dd>
-          <dt><kbd>0</kbd></dt><dd>等速に戻す</dd>
-          <dt><kbd>A</kbd> / <kbd>B</kbd></dt><dd>リピートの始点 / 終点</dd>
-          <dt><kbd>Esc</kbd></dt><dd>リピート解除</dd>
+          <dt><kbd>0</kbd></dt><dd>速度を1倍に戻す</dd>
+          <dt><kbd>A</kbd> / <kbd>B</kbd></dt><dd>リピートの開始位置 / 終了位置</dd>
+          <dt><kbd>Esc</kbd></dt><dd>リピートを解除</dd>
           <dt><kbd>U</kbd></dt><dd>ミュート</dd>
           <dt><kbd>F</kbd></dt><dd>全画面</dd>
-          <dt><kbd>/</kbd></dt><dd>URL入力へ</dd>
+          <dt><kbd>/</kbd></dt><dd>URLを入力</dd>
         </dl>
         <form method="dialog"><button class="primary">閉じる</button></form>
       </div>

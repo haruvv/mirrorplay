@@ -116,7 +116,7 @@ function renderRecent() {
     img.onerror = () => img.classList.add("broken");
     const t = document.createElement("div");
     t.className = "card-title";
-    t.textContent = r.title || "（タイトル取得中）";
+    t.textContent = r.title || "読み込み中…";
     b.append(img, t);
     b.addEventListener("click", () => openVideo(r.id));
     li.append(b);
@@ -176,7 +176,7 @@ function ensurePlayer(id: string, start?: number): Promise<void> {
               renderRate();
               resync();
             },
-            onError: () => toast("この動画は埋め込み再生できません"),
+            onError: () => toast("この動画は外部サイトでの再生が許可されていません"),
           },
         }) as YTPlayer;
       }),
@@ -200,7 +200,7 @@ function onState(s: number) {
   const title = player?.getVideoData?.().title;
   if (title && videoId) {
     saveRecent(videoId, title);
-    document.title = `${title} — Mirror`;
+    document.title = `${title}｜MirrorPlay`;
   }
   resync();
   bumpIdle();
@@ -257,7 +257,7 @@ function tryPlay() {
 function goHome(push = true) {
   player?.pauseVideo();
   if (push) history.pushState({}, "", location.pathname);
-  document.title = "Mirror — YouTubeを反転・スロー再生";
+  document.title = "MirrorPlay｜YouTubeを反転・スロー再生";
   renderRecent();
   transition(() => {
     app.dataset.mode = "home";
@@ -285,13 +285,13 @@ function seekTo(t: number, hudText?: string) {
   baseAt = performance.now();
   if (hudText) showHud(hudText);
 }
-const seekBy = (d: number) => seekTo(currentTime() + d, `${d > 0 ? "+" : "−"}${Math.abs(d)}秒`);
+const seekBy = (d: number) => seekTo(currentTime() + d, `${Math.abs(d)}秒${d > 0 ? "進む" : "戻る"}`);
 
 function setMirror(on: boolean) {
   mirrored = on;
   shell.classList.toggle("mirrored", on);
   mirrorBtn.setAttribute("aria-pressed", String(on));
-  showHud(on ? "反転 ON" : "反転 OFF");
+  showHud(on ? "左右反転" : "反転なし");
   syncUrl();
 }
 
@@ -334,24 +334,24 @@ function setA() {
   loopA = currentTime();
   if (loopB != null && loopB <= loopA) loopB = null;
   renderLoop();
-  showHud(`A ${fmt(loopA)}`);
+  showHud(`開始 ${fmt(loopA)}`);
 }
 function setB() {
   const t = currentTime();
   if (loopA == null || t <= loopA) {
     loopA = loopA == null ? 0 : loopA;
-    if (t <= loopA) return toast("終点は始点より後にしてください");
+    if (t <= loopA) return toast("終了位置は開始位置より後にしてください");
   }
   loopB = t;
   renderLoop();
-  showHud(`B ${fmt(loopB)}`);
+  showHud(`終了 ${fmt(loopB)}`);
   seekTo(loopA!);
 }
 function clearLoop(hud = true) {
   const had = loopA != null || loopB != null;
   loopA = loopB = null;
   renderLoop();
-  if (hud && had) showHud("リピート解除");
+  if (hud && had) showHud("リピートを解除");
 }
 function renderLoop() {
   const d = duration || 1;
@@ -366,7 +366,7 @@ function renderLoop() {
   }
   loopBtn.setAttribute("aria-pressed", String(on));
   loopBtn.classList.toggle("armed", loopA != null && loopB == null);
-  loopLabel.textContent = on ? `${fmt(loopA!)}–${fmt(loopB!)}` : loopA != null ? "Bを押す" : "A-B";
+  loopLabel.textContent = on ? `${fmt(loopA!)}–${fmt(loopB!)}` : loopA != null ? "終了を設定" : "リピート";
   syncUrl();
 }
 loopBtn.addEventListener("click", () => {
@@ -523,10 +523,10 @@ helpDlg.addEventListener("click", (e) => {
 $("share").addEventListener("click", async () => {
   const url = location.origin + stateToQuery();
   try {
-    if (navigator.share && matchMedia("(hover: none)").matches) await navigator.share({ url, title: "Mirror" });
+    if (navigator.share && matchMedia("(hover: none)").matches) await navigator.share({ url, title: "MirrorPlay" });
     else {
       await navigator.clipboard.writeText(url);
-      toast("反転・速度・リピートごとURLをコピーしました");
+      toast("今の設定でリンクをコピーしました");
     }
   } catch {
     /* キャンセル */
@@ -562,7 +562,7 @@ function submitInput(text: string): boolean {
     form.classList.remove("shake");
     void form.offsetWidth;
     form.classList.add("shake");
-    toast("YouTubeのURLを認識できませんでした");
+    toast("YouTubeのURLではないようです");
     return false;
   }
   openVideo(v.id, { start: v.start });
@@ -579,7 +579,7 @@ $("paste").addEventListener("click", async () => {
     submitInput(text);
   } catch {
     urlInput.focus();
-    toast("⌘V / Ctrl+V で貼り付けてください");
+    toast("⌘V または Ctrl+V で貼り付けてください");
   }
 });
 // 入力欄に貼り付けた瞬間に開く
