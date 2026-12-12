@@ -240,11 +240,13 @@ button:active { transform: scale(0.92); }
 .fine input::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: #fff; }
 
 /* 全画面：コントロールを映像の上に重ね、操作が止まったら隠す */
-.video-shell:fullscreen { border-radius: 0; border: 0; display: flex; align-items: center; justify-content: center; }
-.video-shell:fullscreen .video-flip { aspect-ratio: auto; height: 100%; }
-.video-shell:fullscreen .controls { position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: calc(14px + var(--safe-b)); background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent); border: 0; }
-.video-shell:fullscreen.idle .controls { opacity: 0; transform: translateY(16px); pointer-events: none; }
-.video-shell:fullscreen.idle { cursor: none; }
+.video-shell.fs { border-radius: 0; border: 0; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.video-shell.pseudo { position: fixed; inset: 0; z-index: 40; height: 100dvh; animation: fsIn 0.5s var(--ease); }
+@keyframes fsIn { from { opacity: 0; transform: scale(0.96); } }
+.video-shell.fs .video-flip { aspect-ratio: 16 / 9; width: min(100%, calc(100dvh * 16 / 9)); height: auto; }
+.video-shell.fs .controls { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px max(16px, env(safe-area-inset-right)) calc(14px + var(--safe-b)) max(16px, env(safe-area-inset-left)); background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0)); border: 0; }
+.video-shell.fs.idle .controls { opacity: 0; transform: translateY(16px); pointer-events: none; }
+.video-shell.fs.idle { cursor: none; }
 
 /* トースト */
 .toast {
