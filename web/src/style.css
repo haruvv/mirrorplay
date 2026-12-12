@@ -286,7 +286,7 @@ kbd { display: inline-block; min-width: 24px; padding: 2px 6px; border-radius: 6
   .speed { order: 3; width: 100%; justify-content: space-between; }
   .speed button { flex: 1; min-width: 0; padding: 0; }
   .time { margin-left: auto; }
-  .toggle span { display: none; }
+  .toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .toggle { padding: 0 10px; }
   #share { display: none; }
   .bar > .group:last-child { width: 100%; justify-content: space-between; }
@@ -371,7 +371,7 @@ body::after {
 .feature:nth-child(2) { animation-delay: 0.08s; }
 .feature:nth-child(3) { animation-delay: 0.16s; }
 .feature:hover { transform: translateY(-3px); border-color: rgba(255, 255, 255, 0.16); }
-.feature h3 { margin: 16px 0 6px; font-size: 15px; }
+.feature h2 { margin: 16px 0 6px; font-size: 15px; }
 .feature p { margin: 0; font-size: 13px; line-height: 1.65; color: var(--sub); }
 .f-art { height: 56px; border-radius: 14px; background: rgba(0, 0, 0, 0.35); border: 1px solid var(--line); position: relative; overflow: hidden; }
 /* 反転：三角が軸をはさんで行き来する */
@@ -404,13 +404,13 @@ body::after {
 }
 .card-play svg { width: 18px; height: 18px; fill: currentColor; stroke: none; margin-left: 2px; }
 .card:hover .card-play { opacity: 1; transform: scale(1); }
-.card-time { display: block; margin-top: 4px; font-size: 11px; color: var(--sub); }
+.card-time { display: block; margin-top: 4px; font-size: 12px; color: var(--sub); }
 
 @media (max-width: 760px) {
   .features { grid-template-columns: 1fr; gap: 10px; margin-top: 28px; }
   .feature { display: grid; grid-template-columns: 76px 1fr; column-gap: 14px; padding: 14px; align-items: center; }
   .feature .f-art { grid-row: span 2; height: 64px; }
-  .feature h3 { margin: 0 0 2px; }
+  .feature h2 { margin: 0 0 2px; }
   .meta-title { font-size: 16px; }
   .yt-link span { display: none; }
 }
@@ -440,10 +440,40 @@ body::after {
   .icon-btn { width: 38px; height: 38px; }
   .icon-btn.play { width: 42px; height: 42px; }
   .toggle { height: 36px; padding: 0 10px; }
-  .toggle span, #share, #fs { display: none; }
+  .toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  #share, #fs { display: none; }
   .time { margin-left: 4px; }
   .start-hint { bottom: 80px; }
 }
 @media (max-height: 500px) and (orientation: landscape) and (max-width: 720px) {
   .time, #back, #fwd { display: none; }
 }
+
+
+/* ===== UI UX Pro Max の指針に沿った仕上げ ===== */
+/* キーボード操作時のフォーカスリング（マウス操作では出さない） */
+:where(button, a, [tabindex], input[type="range"]):focus-visible {
+  outline: 2px solid var(--accent2); outline-offset: 3px;
+}
+.search:has(input:focus-visible) { border-color: var(--accent2); }
+.seek:focus-visible { outline-offset: 6px; border-radius: 8px; }
+/* タップの遅延をなくす */
+button, a, .seek, .tap-layer { touch-action: manipulation; }
+/* タッチ端末では押せる範囲を44px以上に */
+@media (hover: none) and (pointer: coarse) {
+  .icon-btn { width: 44px; height: 44px; }
+  .toggle { height: 44px; }
+  .speed button { height: 40px; }
+  .speed-pill { height: 40px; }
+  .seek { height: 36px; }
+  .paste, .text-btn { min-height: 44px; }
+}
+/* 読み込み中は光が流れるスケルトンを表示 */
+.skeleton {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0;
+  background: linear-gradient(100deg, #111116 30%, #1d1d25 50%, #111116 70%) 0 0 / 200% 100%;
+  transition: opacity 0.5s var(--ease);
+}
+.loading .skeleton { opacity: 1; animation: shimmer 1.4s linear infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.loading .controls { opacity: 0.5; pointer-events: none; }

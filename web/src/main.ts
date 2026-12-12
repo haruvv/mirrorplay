@@ -241,6 +241,7 @@ function ensurePlayer(id: string, start?: number): Promise<void> {
           },
           events: {
             onReady: () => {
+              shell.classList.remove("loading");
               applyRate(rate, false);
               resolve();
             },
@@ -479,7 +480,12 @@ function frame() {
     seekThumb.style.left = `${p * 100}%`;
     seekBuffer.style.transform = `scaleX(${player.getVideoLoadedFraction?.() ?? 0})`;
     const s = fmt(t);
-    if (curEl.textContent !== s) curEl.textContent = s;
+    if (curEl.textContent !== s) {
+      curEl.textContent = s;
+      seek.setAttribute("aria-valuenow", String(Math.floor(t)));
+      seek.setAttribute("aria-valuemax", String(Math.floor(duration)));
+      seek.setAttribute("aria-valuetext", `${s} / ${fmt(duration)}`);
+    }
   }
   requestAnimationFrame(frame);
 }
@@ -522,6 +528,21 @@ const endDrag = () => {
   seekTo(dragT);
 };
 seek.addEventListener("pointerup", endDrag);
+seek.addEventListener("keydown", (e) => {
+  const step = e.shiftKey ? 10 : 5;
+  const map: Record<string, number> = { ArrowLeft: -step, ArrowDown: -step, ArrowRight: step, ArrowUp: step };
+  if (e.key in map) {
+    e.preventDefault();
+    e.stopPropagation();
+    seekBy(map[e.key]);
+  } else if (e.key === "Home") {
+    e.preventDefault();
+    seekTo(0);
+  } else if (e.key === "End") {
+    e.preventDefault();
+    seekTo(duration - 1);
+  }
+});
 seek.addEventListener("pointercancel", endDrag);
 
 // ===== 映像のタップ =====
