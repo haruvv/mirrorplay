@@ -1,7 +1,22 @@
 # MirrorPlay
 
-YouTube の動画を **ダウンロードせずに** 左右反転・スロー再生できるアプリ（Mac / iPhone / iPad、SwiftUI 1本のコード）。
-ダンスや楽器の練習向け。
+YouTube の動画を **ダウンロードせずに** 左右反転・スロー再生できるアプリ。ダンスや楽器の練習向け。
+
+| フォルダ | 中身 |
+|---|---|
+| [`app/`](app/) | アプリ版（Mac / iPhone / iPad、SwiftUI 1本のコード） |
+| [`web/`](web/) | Web版（Vite + TypeScript）。詳しくは [web/README.md](web/README.md) |
+| `.github/workflows/pages.yml` | Web版を GitHub Pages に出すワークフロー（今は手動実行のみ） |
+
+## Web版の動かし方
+
+```sh
+cd web
+npm install
+npm run dev     # http://localhost:5173
+```
+
+以下はアプリ版の説明。
 
 ## できること
 
@@ -25,25 +40,11 @@ YouTube の動画を **ダウンロードせずに** 左右反転・スロー再
 
 ## 動かし方
 
-1. Xcode 16 以降で `MirrorPlay.xcodeproj` を開く
+1. Xcode 16 以降で `app/MirrorPlay.xcodeproj` を開く
 2. 上部の実行先で **My Mac** か iPhone / iPad シミュレータを選んで ▶︎
 3. 実機に入れるときは Signing & Capabilities で自分の Team を選ぶ
 
 動作環境：macOS 14 / iOS 17 / iPadOS 17 以降
-
-## Web版（`web/`）
-
-アプリと同じ機能（反転・速度・A-Bループ・ジェスチャー・履歴・ショートカット）をブラウザで使える版。ビルド不要の HTML/CSS/JS だけ。
-
-```sh
-cd web
-python3 -m http.server 8765
-# → http://localhost:8765 を開く
-```
-
-- `file://` で直接開くと YouTube の埋め込みが動かないので、必ず http(s) で配信する
-- `?v=動画ID&t=秒` 付きの URL で開くとその動画から始まる（共有用）
-- 静的ファイルなので GitHub Pages や Cloudflare Pages にそのまま置ける
 
 ## しくみ
 
@@ -56,7 +57,7 @@ python3 -m http.server 8765
 ## ファイル構成
 
 ```
-MirrorPlay/
+app/MirrorPlay/
   MirrorPlayApp.swift        アプリ入口
   Model/
     PlayerModel.swift        再生状態・操作（反転/速度/ループ/シーク）
