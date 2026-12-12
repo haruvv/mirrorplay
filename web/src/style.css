@@ -44,17 +44,17 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .app {
   max-width: 1180px; margin: 0 auto;
   padding: max(16px, env(safe-area-inset-top)) clamp(14px, 3vw, 32px) calc(24px + var(--safe-b));
-  min-height: 100dvh;
+  min-height: 100svh;
   display: flex; flex-direction: column;
 }
 
 .top { display: flex; align-items: center; gap: 12px; position: relative; z-index: 5; }
 [data-mode="home"] .top { width: min(640px, 100%); margin: 0 auto; }
-[data-mode="player"] .top { width: 100%; max-width: max(560px, calc((100dvh - 250px) * 16 / 9)); margin: 0 auto; }
+[data-mode="player"] .top { width: 100%; max-width: max(560px, calc((100svh - 250px) * 16 / 9)); margin: 0 auto; }
 [data-mode="home"] .brand { display: none; }
 [data-mode="home"] .help-btn { position: fixed; top: max(16px, env(safe-area-inset-top)); right: clamp(14px, 3vw, 32px); }
 [data-mode="home"] .search { height: 64px; }
-.app[data-mode="home"] { justify-content: center; padding-bottom: 12vh; }
+.app[data-mode="home"] { padding-top: max(56px, env(safe-area-inset-top), 12svh); }
 [data-mode="player"] .intro, [data-mode="player"] .recent, [data-mode="player"] .features, [data-mode="home"] .stage { display: none; }
 
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; letter-spacing: 0.01em; view-transition-name: brand; }
@@ -71,7 +71,6 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 
 /* ===== 検索 ===== */
 .search {
-  view-transition-name: search;
   flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px;
   height: 50px; padding: 0 6px 0 16px; border-radius: 999px;
   background: #17171d; border: 1px solid var(--line);
@@ -118,7 +117,7 @@ button:active { transform: scale(0.92); }
 @keyframes stageIn { from { opacity: 0; transform: translateY(30px) scale(0.98); filter: blur(8px); } }
 
 .video-shell {
-  max-width: max(560px, calc((100dvh - 250px) * 16 / 9)); margin: 0 auto;
+  max-width: max(560px, calc((100svh - 250px) * 16 / 9)); margin: 0 auto;
   position: relative; border-radius: var(--radius); overflow: hidden;
   background: #000; border: 1px solid var(--line);
   box-shadow: 0 40px 100px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(0, 0, 0, 0.4);
@@ -324,7 +323,7 @@ body::after {
 
 /* 動画の色が背景ににじむアンビエント */
 .stage { position: relative; }
-.ambient { position: absolute; left: 0; right: 0; top: 0; margin: 0 auto; max-width: max(560px, calc((100dvh - 250px) * 16 / 9)); aspect-ratio: 16 / 9; z-index: 0; pointer-events: none; }
+.ambient { position: absolute; left: 0; right: 0; top: 0; margin: 0 auto; max-width: max(560px, calc((100svh - 250px) * 16 / 9)); aspect-ratio: 16 / 9; z-index: 0; pointer-events: none; }
 .ambient img {
   width: 100%; height: 100%; object-fit: cover; display: block;
   filter: blur(90px) saturate(1.8); opacity: 0; transform: scale(0.9);
@@ -336,7 +335,7 @@ body::after {
 .meta, .fine { position: relative; z-index: 1; }
 
 /* 動画情報 */
-.meta { display: flex; align-items: center; gap: 16px; margin: 18px auto 0; max-width: max(560px, calc((100dvh - 250px) * 16 / 9)); flex-wrap: wrap; }
+.meta { display: flex; align-items: center; gap: 16px; margin: 18px auto 0; max-width: max(560px, calc((100svh - 250px) * 16 / 9)); flex-wrap: wrap; }
 .meta-main { flex: 1; min-width: 220px; }
 .meta-title { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .meta-author { margin: 4px 0 0; font-size: 13px; color: var(--sub); min-height: 1em; }
