@@ -69,7 +69,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 /* ===== 検索 ===== */
 .search {
   view-transition-name: search;
-  flex: 1; display: flex; align-items: center; gap: 6px;
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px;
   height: 50px; padding: 0 6px 0 16px; border-radius: 999px;
   background: var(--panel); border: 1px solid var(--line);
   backdrop-filter: blur(20px) saturate(1.4); -webkit-backdrop-filter: blur(20px) saturate(1.4);
@@ -108,6 +108,7 @@ button:active { transform: scale(0.92); }
 .recent-list li { animation: rise 0.7s var(--ease) both; animation-delay: calc(var(--i, 0) * 40ms + 0.3s); }
 .card { display: block; width: 100%; text-align: left; border-radius: 16px; overflow: hidden; background: var(--panel); border: 1px solid var(--line); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.3s; }
 .card:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -24px rgba(0, 0, 0, 0.8); border-color: rgba(255, 255, 255, 0.18); }
+.card img.broken { visibility: hidden; }
 .card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #15151b; }
 .card-title { padding: 10px 12px 12px; font-size: 13px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: calc(13px * 1.45 * 2 + 22px); }
 
@@ -116,6 +117,7 @@ button:active { transform: scale(0.92); }
 @keyframes stageIn { from { opacity: 0; transform: translateY(30px) scale(0.98); filter: blur(8px); } }
 
 .video-shell {
+  max-width: max(560px, calc((100dvh - 250px) * 16 / 9)); margin: 0 auto;
   position: relative; border-radius: var(--radius); overflow: hidden;
   background: #000; border: 1px solid var(--line);
   box-shadow: 0 40px 100px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(0, 0, 0, 0.4);
@@ -287,6 +289,8 @@ kbd { display: inline-block; min-width: 24px; padding: 2px 6px; border-radius: 6
   .toggle span { display: none; }
   .toggle { padding: 0 10px; }
   #share { display: none; }
+  .bar > .group:last-child { width: 100%; justify-content: space-between; }
+  .bar > .group:last-child .toggle { flex: 1; justify-content: center; }
   .fine { margin-top: 12px; }
   .video-shell { border-radius: 18px; }
   .stage { margin-top: 14px; }

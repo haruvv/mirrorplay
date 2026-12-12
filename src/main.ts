@@ -113,6 +113,7 @@ function renderRecent() {
     img.src = thumbUrl(r.id);
     img.alt = "";
     img.loading = "lazy";
+    img.onerror = () => img.classList.add("broken");
     const t = document.createElement("div");
     t.className = "card-title";
     t.textContent = r.title || "（タイトル取得中）";
