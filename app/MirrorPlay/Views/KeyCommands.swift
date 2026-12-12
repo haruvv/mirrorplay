@@ -189,7 +189,7 @@ struct ShortcutsHelpView: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: 16) {
             HStack {
                 Text("キーボードショートカット")
                     .font(.system(.title2, design: .rounded).weight(.bold))

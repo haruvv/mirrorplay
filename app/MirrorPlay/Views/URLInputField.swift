@@ -7,19 +7,40 @@ struct URLInputField: View {
     var prominent = false
     let onOpen: (YouTubeLink) -> Void
 
+    @State private var showError = false
+
     private var parsed: YouTubeLink? { YouTubeURLParser.parse(text) }
 
     var body: some View {
-        HStack(spacing: 10) {
+        VStack(alignment: .leading, spacing: 8) {
+            field
+            if showError {
+                Label("YouTubeのURLではないようです", systemImage: "exclamationmark.circle.fill")
+                    .font(.system(.footnote, design: .rounded).weight(.medium))
+                    .foregroundStyle(Color(red: 1.0, green: 0.62, blue: 0.66))
+                    .padding(.leading, prominent ? 20 : 14)
+                    .transition(.opacity.combined(with: .move(edge: .top)))
+            }
+        }
+        .animation(Theme.snappy, value: showError)
+        .onChange(of: text) { _, _ in
+            if showError { showError = false }
+        }
+    }
+
+    private var field: some View {
+        HStack(spacing: 8) {
             Image(systemName: "link")
                 .foregroundStyle(.secondary)
                 .font(prominent ? .title3 : .body)
+                .accessibilityHidden(true)
 
             TextField("YouTubeのURLを入力", text: $text)
                 .textFieldStyle(.plain)
                 .focused(focus)
                 .autocorrectionDisabled()
                 .onSubmit(submit)
+                .accessibilityLabel("YouTubeのURL")
                 #if os(iOS)
                 .textInputAutocapitalization(.never)
                 .keyboardType(.URL)
@@ -31,9 +52,12 @@ struct URLInputField: View {
                     text = ""
                 } label: {
                     Image(systemName: "xmark.circle.fill")
-                        .foregroundStyle(.tertiary)
+                        .foregroundStyle(.secondary)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel("入力を消す")
                 .transition(.scale.combined(with: .opacity))
             }
 
@@ -42,10 +66,13 @@ struct URLInputField: View {
                     Image(systemName: "arrow.right")
                         .font(.system(size: prominent ? 18 : 14, weight: .bold))
                         .foregroundStyle(.white)
-                        .frame(width: prominent ? 40 : 30, height: prominent ? 40 : 30)
+                        .frame(width: prominent ? 40 : 32, height: prominent ? 40 : 32)
                         .background(Circle().fill(Theme.accent.gradient))
+                        .frame(width: 44, height: 44)
+                        .contentShape(Circle())
                 }
                 .buttonStyle(BouncyButtonStyle())
+                .accessibilityLabel("開く")
                 .transition(.scale(scale: 0.4).combined(with: .opacity))
             } else {
                 PasteButton(payloadType: String.self) { strings in
@@ -68,7 +95,7 @@ struct URLInputField: View {
         .font(prominent ? .system(.title3, design: .rounded) : .system(.body, design: .rounded))
         .padding(.leading, prominent ? 20 : 14)
         .padding(.trailing, prominent ? 10 : 8)
-        .padding(.vertical, prominent ? 10 : 6)
+        .padding(.vertical, prominent ? 8 : 0)
         .frame(minHeight: prominent ? 60 : 44)
         .glassCard(cornerRadius: prominent ? 30 : 22)
         .overlay {
@@ -81,7 +108,10 @@ struct URLInputField: View {
     }
 
     private func submit() {
-        guard let link = parsed else { return }
+        guard let link = parsed else {
+            showError = !text.trimmingCharacters(in: .whitespaces).isEmpty
+            return
+        }
         text = ""
         onOpen(link)
     }

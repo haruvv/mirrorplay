@@ -5,7 +5,7 @@ struct ControlPanel: View {
     let model: PlayerModel
 
     var body: some View {
-        VStack(spacing: 14) {
+        VStack(spacing: 16) {
             if !model.title.isEmpty {
                 Text(model.title)
                     .font(.system(.headline, design: .rounded))
@@ -34,8 +34,10 @@ struct ControlPanel: View {
 
             SpeedSelector(model: model)
         }
-        .padding(18)
+        .padding(20)
         .glassCard(cornerRadius: 28)
+        .disabled(model.status != .ready)
+        .opacity(model.status == .ready ? 1 : 0.55)
         .animation(Theme.spring, value: model.title)
         .animation(Theme.spring, value: model.loopA != nil)
     }
@@ -84,6 +86,7 @@ struct PlayPauseButton: View {
 struct MirrorButton: View {
     let model: PlayerModel
     var size: CGFloat = 44
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         IconButton(systemName: "arrow.left.and.right.righttriangle.left.righttriangle.right",
@@ -92,7 +95,7 @@ struct MirrorButton: View {
                    isActive: model.isMirrored) {
             model.toggleMirror()
         }
-        .rotation3DEffect(.degrees(model.isMirrored ? 180 : 0), axis: (x: 0, y: 1, z: 0))
+        .rotation3DEffect(.degrees(model.isMirrored && !reduceMotion ? 180 : 0), axis: (x: 0, y: 1, z: 0))
         .animation(.spring(response: 0.5, dampingFraction: 0.65), value: model.isMirrored)
         .sensoryFeedback(.impact(weight: .medium), trigger: model.isMirrored)
     }

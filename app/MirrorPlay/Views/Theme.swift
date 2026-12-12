@@ -53,6 +53,7 @@ struct IconButton: View {
         .onHover { h in withAnimation(.easeOut(duration: 0.15)) { hovering = h } }
         .animation(Theme.snappy, value: isActive)
         .accessibilityLabel(label)
+        .accessibilityAddTraits(isActive ? .isSelected : [])
         .help(label)
     }
 }
@@ -90,4 +91,11 @@ enum Platform {
     #else
     static let topInset: CGFloat = 12
     #endif
+}
+
+extension Animation {
+    /// 「視差効果を減らす」がオンのときは動きを短いフェードに置き換える
+    static func motion(_ animation: Animation, reduce: Bool) -> Animation {
+        reduce ? .easeInOut(duration: 0.15) : animation
+    }
 }

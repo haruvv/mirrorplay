@@ -6,6 +6,7 @@ struct ContentView: View {
     @State private var urlText = ""
     @State private var showShortcuts = false
     @FocusState private var urlFocused: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ZStack {
@@ -57,7 +58,7 @@ struct ContentView: View {
 
     private func open(_ link: YouTubeLink) {
         urlFocused = false
-        withAnimation(Theme.spring) {
+        withAnimation(.motion(Theme.spring, reduce: reduceMotion)) {
             model.load(link)
         }
         recents.upsert(id: link.id, title: recents.title(for: link.id) ?? "")
@@ -65,7 +66,7 @@ struct ContentView: View {
 
     private func close() {
         urlFocused = false
-        withAnimation(Theme.spring) {
+        withAnimation(.motion(Theme.spring, reduce: reduceMotion)) {
             model.unload()
         }
     }

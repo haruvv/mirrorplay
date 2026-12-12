@@ -30,7 +30,7 @@ struct PlayerScreen: View {
         let maxVideoWidth = max(260, (geo.size.height - reserved) * 16 / 9)
         let videoWidth = min(geo.size.width - 32, maxVideoWidth, 1400)
 
-        return VStack(spacing: 18) {
+        return VStack(spacing: 16) {
             topBar
                 .frame(maxWidth: max(videoWidth, 520))
 
@@ -47,17 +47,17 @@ struct PlayerScreen: View {
     // MARK: iPhone 横向き：動画を最大化して右にコンパクトな操作列
 
     private func landscapeCompact(_ geo: GeometryProxy) -> some View {
-        HStack(spacing: 14) {
+        HStack(spacing: 16) {
             VStack(spacing: 8) {
                 VideoCard(model: model, cornerRadius: 16)
                 Scrubber(model: model)
             }
 
             VStack(spacing: 12) {
-                IconButton(systemName: "chevron.down", label: "閉じる", size: 38, action: close)
+                IconButton(systemName: "chevron.down", label: "閉じる", size: 44, action: close)
                 Spacer(minLength: 0)
                 PlayPauseButton(model: model, size: 54)
-                MirrorButton(model: model, size: 42)
+                MirrorButton(model: model, size: 44)
                 Menu {
                     ForEach(PlayerModel.speedPresets.reversed(), id: \.self) { r in
                         Button {
@@ -72,15 +72,17 @@ struct PlayerScreen: View {
                     }
                 } label: {
                     Text(TimeFormat.rate(model.rate))
+                        .accessibilityLabel("速度 \(TimeFormat.rate(model.rate))")
                         .font(.system(.footnote, design: .rounded).weight(.bold).monospacedDigit())
                         .contentTransition(.numericText())
-                        .frame(width: 50, height: 34)
+                        .frame(width: 56, height: 44)
                         .background(Capsule().fill(Color.white.opacity(0.1)))
                 }
-                LoopButton(model: model, size: 42)
+                LoopButton(model: model, size: 44)
                 Spacer(minLength: 0)
             }
             .frame(width: 64)
+            .accessibilityElement(children: .contain)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
@@ -88,13 +90,13 @@ struct PlayerScreen: View {
 
     private var topBar: some View {
         HStack(spacing: 10) {
-            IconButton(systemName: "chevron.left", label: "ホームに戻る", size: 40, action: close)
+            IconButton(systemName: "chevron.left", label: "ホームに戻る", size: 44, action: close)
             URLInputField(text: $urlText, focus: urlFocused, onOpen: open)
             #if os(macOS)
-            IconButton(systemName: "keyboard", label: "ショートカット (?)", size: 40) { showShortcuts = true }
+            IconButton(systemName: "keyboard", label: "ショートカット (?)", size: 44) { showShortcuts = true }
             #else
             if UIDevice.current.userInterfaceIdiom == .pad {
-                IconButton(systemName: "keyboard", label: "ショートカット (?)", size: 40) { showShortcuts = true }
+                IconButton(systemName: "keyboard", label: "ショートカット (?)", size: 44) { showShortcuts = true }
             }
             #endif
         }

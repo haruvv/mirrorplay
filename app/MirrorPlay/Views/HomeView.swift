@@ -37,14 +37,15 @@ struct HomeView: View {
     }
 
     private var hero: some View {
-        VStack(spacing: 14) {
+        VStack(spacing: 16) {
             FlippingLogo()
                 .frame(width: 84, height: 84)
                 .scaleEffect(appeared ? 1 : 0.6)
                 .opacity(appeared ? 1 : 0)
 
             Text("MirrorPlay")
-                .font(.system(size: 44, weight: .bold, design: .rounded))
+                .font(.system(.largeTitle, design: .rounded, weight: .bold))
+                .accessibilityAddTraits(.isHeader)
             Text("YouTubeの動画を左右反転・スロー再生できます。\nダンスや楽器の練習に。")
                 .font(.system(.body, design: .rounded))
                 .multilineTextAlignment(.center)
@@ -59,7 +60,7 @@ struct HomeView: View {
                 .foregroundStyle(.secondary)
                 .padding(.leading, 4)
 
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 170, maximum: 260), spacing: 16)], spacing: 18) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 170, maximum: 260), spacing: 16)], spacing: 24) {
                 ForEach(recents.items) { item in
                     RecentCard(item: item) { open(item.link) }
                         .contextMenu {
@@ -115,6 +116,8 @@ private struct RecentCard: View {
 
 /// アプリのロゴ（Web版の icon.svg と同じ形）。ときどきクルッと反転する。
 struct FlippingLogo: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     var body: some View {
         GeometryReader { geo in
             let k = geo.size.width / 512
@@ -134,7 +137,7 @@ struct FlippingLogo: View {
                         .frame(width: 154 * k, height: 264 * k)
                         .offset(x: (153 - 256) * k)
                 }
-                .phaseAnimator([false, true]) { content, flipped in
+                .phaseAnimator(reduceMotion ? [false] : [false, true]) { content, flipped in
                     content.rotation3DEffect(.degrees(flipped ? 180 : 0), axis: (x: 0, y: 1, z: 0))
                 } animation: { _ in
                     .spring(response: 0.7, dampingFraction: 0.6).delay(2.2)
@@ -142,6 +145,7 @@ struct FlippingLogo: View {
             }
         }
         .aspectRatio(1, contentMode: .fit)
+        .accessibilityHidden(true)
     }
 }
 

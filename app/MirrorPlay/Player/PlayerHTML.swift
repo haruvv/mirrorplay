@@ -22,6 +22,9 @@ enum PlayerHTML {
         will-change: transform;
       }
       #stage.mirrored { transform: scaleX(-1); }
+      @media (prefers-reduced-motion: reduce) {
+        #stage { transition: transform 0.15s ease-in-out; }
+      }
       #stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     </style>
     </head>
