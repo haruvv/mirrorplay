@@ -21,7 +21,7 @@ struct SpeedSelector: View {
                         .background {
                             if selected {
                                 Capsule()
-                                    .fill(Theme.accent.gradient)
+                                    .fill(Theme.accentGradient)
                                     .shadow(color: Theme.accent.opacity(0.5), radius: 8, y: 2)
                                     .matchedGeometryEffect(id: "selected", in: ns)
                             }

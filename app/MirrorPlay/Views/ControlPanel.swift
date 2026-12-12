@@ -53,7 +53,7 @@ struct PlayPauseButton: View {
         } label: {
             ZStack {
                 Circle()
-                    .fill(Theme.accent.gradient)
+                    .fill(Theme.accentGradient)
                     .shadow(color: Theme.accent.opacity(0.55), radius: model.isPlaying ? 16 : 8, y: 4)
                 Image(systemName: model.isPlaying ? "pause.fill" : "play.fill")
                     .font(.system(size: size * 0.38, weight: .bold))
@@ -130,7 +130,7 @@ struct LoopButton: View {
                 .foregroundStyle(stateKey == 2 ? Color.white : Color.primary)
                 .background {
                     Circle().fill(stateKey == 2
-                                  ? AnyShapeStyle(Color.orange.gradient)
+                                  ? AnyShapeStyle(Theme.accentGradient)
                                   : AnyShapeStyle(Color.white.opacity(stateKey == 1 ? 0.18 : 0.08)))
                 }
                 .contentShape(Circle())
@@ -151,7 +151,7 @@ struct RepeatStatus: View {
     var body: some View {
         HStack(spacing: 8) {
             Image(systemName: "repeat")
-                .foregroundStyle(.orange)
+                .foregroundStyle(Theme.accentSoft)
             if let a = model.loopA {
                 Text("開始 \(TimeFormat.string(a))")
             }
@@ -159,7 +159,7 @@ struct RepeatStatus: View {
                 Text("終了 \(TimeFormat.string(b))")
             } else {
                 Text("終了位置を設定してください")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.textSecondary)
             }
             Spacer(minLength: 4)
             Button("リピートを解除") {
@@ -172,7 +172,7 @@ struct RepeatStatus: View {
         .lineLimit(1)
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
-        .background(Capsule().fill(Color.orange.opacity(0.12)))
+        .background(Capsule().fill(Theme.accentSoft.opacity(0.12)))
     }
 }
 

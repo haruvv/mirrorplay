@@ -31,7 +31,7 @@ struct URLInputField: View {
     private var field: some View {
         HStack(spacing: 8) {
             Image(systemName: "link")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.textSecondary)
                 .font(prominent ? .title3 : .body)
                 .accessibilityHidden(true)
 
@@ -52,7 +52,7 @@ struct URLInputField: View {
                     text = ""
                 } label: {
                     Image(systemName: "xmark.circle.fill")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.textSecondary)
                         .frame(width: 44, height: 44)
                         .contentShape(Rectangle())
                 }
@@ -67,7 +67,7 @@ struct URLInputField: View {
                         .font(.system(size: prominent ? 18 : 14, weight: .bold))
                         .foregroundStyle(.white)
                         .frame(width: prominent ? 40 : 32, height: prominent ? 40 : 32)
-                        .background(Circle().fill(Theme.accent.gradient))
+                        .background(Circle().fill(Theme.accentGradient))
                         .frame(width: 44, height: 44)
                         .contentShape(Circle())
                 }

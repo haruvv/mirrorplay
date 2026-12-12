@@ -49,7 +49,7 @@ struct HomeView: View {
             Text("YouTubeの動画を左右反転・スロー再生できます。\nダンスや楽器の練習に。")
                 .font(.system(.body, design: .rounded))
                 .multilineTextAlignment(.center)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.textSecondary)
         }
     }
 
@@ -57,7 +57,7 @@ struct HomeView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("履歴")
                 .font(.system(.headline, design: .rounded))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.textSecondary)
                 .padding(.leading, 4)
 
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 170, maximum: 260), spacing: 16)], spacing: 24) {
@@ -123,8 +123,7 @@ struct FlippingLogo: View {
             let k = geo.size.width / 512
             ZStack {
                 RoundedRectangle(cornerRadius: 116 * k, style: .continuous)
-                    .fill(LinearGradient(colors: [Theme.accent, Color(red: 1.0, green: 0.541, blue: 0.361)],
-                                         startPoint: .topLeading, endPoint: .bottomTrailing))
+                    .fill(Theme.accentGradient)
                     .shadow(color: Theme.accent.opacity(0.45), radius: 20, y: 8)
                 ZStack {
                     LogoTriangle(pointsRight: true)

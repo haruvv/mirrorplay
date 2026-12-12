@@ -25,13 +25,13 @@ struct Scrubber: View {
                         if let a = model.loopA, model.duration > 0 {
                             let b = model.loopB ?? a
                             Rectangle()
-                                .fill(Color.orange.opacity(model.isLoopEnabled ? 0.55 : 0.9))
+                                .fill(Theme.accentSoft.opacity(model.isLoopEnabled ? 0.55 : 0.9))
                                 .frame(width: max(3, (b - a) / duration * width))
                                 .offset(x: a / duration * width)
                         }
 
                         Capsule()
-                            .fill(Theme.accent.gradient)
+                            .fill(Theme.accentGradient)
                             .frame(width: max(barHeight, progress * width))
                     }
                     .frame(height: barHeight)
@@ -67,7 +67,7 @@ struct Scrubber: View {
                     Text("-" + TimeFormat.string(max(model.duration - current, 0)))
                 }
                 .font(.system(.caption, design: .rounded).weight(.medium).monospacedDigit())
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.textSecondary)
             }
             .animation(.spring(response: 0.3, dampingFraction: 0.7), value: active)
         }

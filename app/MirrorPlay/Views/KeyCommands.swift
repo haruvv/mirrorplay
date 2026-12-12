@@ -222,7 +222,7 @@ struct ShortcutsHelpView: View {
 
             Text("動画をタップすると再生／一時停止、左右をダブルタップすると10秒移動、横にドラッグすると再生位置を変えられます。")
                 .font(.system(.footnote, design: .rounded))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.textSecondary)
         }
         .padding(28)
         .frame(minWidth: 380)

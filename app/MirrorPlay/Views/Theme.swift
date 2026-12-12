@@ -1,7 +1,18 @@
 import SwiftUI
 
 enum Theme {
-    static let accent = Color(red: 1.0, green: 0.30, blue: 0.42)
+    // Web版と共通のパレット（UI UX Pro Max のデザインシステム提案）
+    static let accent = Color(hex: 0xE11D48)        // 再生ボタンなどの主役の赤
+    static let accentEnd = Color(hex: 0xF43F5E)     // グラデーションの終点
+    static let accentSoft = Color(hex: 0xFB7185)    // 淡い強調（リピート区間など）
+    static let background = Color(hex: 0x000000)    // OLED 向けの黒
+    static let surface = Color(hex: 0x0C0C0D)
+    static let surfaceRaised = Color(hex: 0x141417)
+    static let textPrimary = Color(hex: 0xF8FAFC)
+    static let textSecondary = Color(hex: 0x94A3B8)
+
+    static let accentGradient = LinearGradient(colors: [accent, accentEnd],
+                                               startPoint: .topLeading, endPoint: .bottomTrailing)
 
     /// 画面遷移など大きめの動き
     static let spring = Animation.spring(response: 0.48, dampingFraction: 0.82)
@@ -44,7 +55,7 @@ struct IconButton: View {
                 .foregroundStyle(isActive ? Color.white : Color.primary)
                 .background {
                     Circle().fill(isActive
-                                  ? AnyShapeStyle(Theme.accent.gradient)
+                                  ? AnyShapeStyle(Theme.accentGradient)
                                   : AnyShapeStyle(Color.white.opacity(hovering ? 0.16 : 0.08)))
                 }
                 .contentShape(Circle())
@@ -61,7 +72,14 @@ struct IconButton: View {
 extension View {
     /// すりガラスのカード
     func glassCard(cornerRadius: CGFloat = 24) -> some View {
-        background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+        background {
+            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                .fill(.ultraThinMaterial)
+                .overlay {
+                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                        .fill(Theme.surfaceRaised.opacity(0.6))
+                }
+        }
             .overlay {
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                     .strokeBorder(Color.white.opacity(0.09), lineWidth: 1)
@@ -97,5 +115,13 @@ extension Animation {
     /// 「視差効果を減らす」がオンのときは動きを短いフェードに置き換える
     static func motion(_ animation: Animation, reduce: Bool) -> Animation {
         reduce ? .easeInOut(duration: 0.15) : animation
+    }
+}
+
+extension Color {
+    init(hex: UInt32) {
+        self.init(red: Double((hex >> 16) & 0xFF) / 255,
+                  green: Double((hex >> 8) & 0xFF) / 255,
+                  blue: Double(hex & 0xFF) / 255)
     }
 }
