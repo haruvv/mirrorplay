@@ -260,11 +260,11 @@ final class PlayerModel {
 
     static func errorMessage(_ code: Int) -> String {
         switch code {
-        case 2: return "動画IDが正しくないみたい。"
-        case 5: return "この動画はこのプレイヤーで再生できません。"
-        case 100: return "動画が見つかりません（削除済み・非公開かも）。"
-        case 101, 150: return "投稿者がこの動画の埋め込み再生を許可していません。"
-        case 152, 153: return "プレイヤーの読み込みに失敗しました。もう一度試してください。"
+        case 2: return "動画IDが正しくありません。"
+        case 5: return "この動画はこのアプリでは再生できません。"
+        case 100: return "動画が見つかりません。削除されたか、非公開になっている可能性があります。"
+        case 101, 150: return "この動画は外部サイトでの再生が許可されていません。"
+        case 152, 153: return "プレイヤーを読み込めませんでした。もう一度お試しください。"
         default: return "再生できませんでした（エラー \(code)）。"
         }
     }

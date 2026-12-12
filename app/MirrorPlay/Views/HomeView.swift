@@ -45,7 +45,7 @@ struct HomeView: View {
 
             Text("MirrorPlay")
                 .font(.system(size: 44, weight: .bold, design: .rounded))
-            Text("YouTube を左右反転・スロー再生。\nダンスや楽器の練習に。")
+            Text("YouTubeの動画を左右反転・スロー再生できます。\nダンスや楽器の練習に。")
                 .font(.system(.body, design: .rounded))
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.secondary)
@@ -54,7 +54,7 @@ struct HomeView: View {
 
     private var recentSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("最近の動画")
+            Text("履歴")
                 .font(.system(.headline, design: .rounded))
                 .foregroundStyle(.secondary)
                 .padding(.leading, 4)
@@ -66,7 +66,7 @@ struct HomeView: View {
                             Button(role: .destructive) {
                                 withAnimation(Theme.spring) { recents.remove(item.id) }
                             } label: {
-                                Label("履歴から削除", systemImage: "trash")
+                                Label("削除", systemImage: "trash")
                             }
                         }
                         .transition(.scale(scale: 0.9).combined(with: .opacity))

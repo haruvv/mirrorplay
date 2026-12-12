@@ -44,7 +44,7 @@ struct SpeedSelector: View {
         .animation(.spring(response: 0.34, dampingFraction: 0.74), value: model.rate)
         .sensoryFeedback(.selection, trigger: model.rate)
         .accessibilityElement()
-        .accessibilityLabel("再生速度")
+        .accessibilityLabel("速度")
         .accessibilityValue(TimeFormat.rate(model.rate))
         .accessibilityAdjustableAction { direction in
             model.stepRate(direction == .increment ? 1 : -1)

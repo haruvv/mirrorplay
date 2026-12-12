@@ -17,6 +17,11 @@ struct ControlPanel: View {
 
             Scrubber(model: model)
 
+            if model.loopA != nil {
+                RepeatStatus(model: model)
+                    .transition(.opacity.combined(with: .scale(scale: 0.95)))
+            }
+
             HStack(spacing: 12) {
                 LoopButton(model: model)
                 Spacer(minLength: 0)
@@ -32,6 +37,7 @@ struct ControlPanel: View {
         .padding(18)
         .glassCard(cornerRadius: 28)
         .animation(Theme.spring, value: model.title)
+        .animation(Theme.spring, value: model.loopA != nil)
     }
 }
 
@@ -81,7 +87,7 @@ struct MirrorButton: View {
 
     var body: some View {
         IconButton(systemName: "arrow.left.and.right.righttriangle.left.righttriangle.right",
-                   label: model.isMirrored ? "反転を解除 (M)" : "左右反転 (M)",
+                   label: model.isMirrored ? "反転なしにする (M)" : "左右反転する (M)",
                    size: size,
                    isActive: model.isMirrored) {
             model.toggleMirror()
@@ -92,43 +98,78 @@ struct MirrorButton: View {
     }
 }
 
-/// A-B ループ：押すたびに A → B → 解除
+/// リピート（区間ループ）ボタン：押すたびに 開始位置 → 終了位置 → 解除。
+/// ボタンは丸アイコンだけにして、状態は RepeatStatus で文字表示する。
 struct LoopButton: View {
     let model: PlayerModel
+    var size: CGFloat = 44
 
-    private var label: String {
-        if model.isLoopEnabled { return "A-B" }
-        if model.loopA != nil { return "B?" }
-        return "A"
+    private var stateKey: Int {
+        model.isLoopEnabled ? 2 : (model.loopA != nil ? 1 : 0)
+    }
+
+    private var helpText: String {
+        switch stateKey {
+        case 0: return "リピートの開始位置を設定 (A)"
+        case 1: return "リピートの終了位置を設定 (B)"
+        default: return "リピートを解除 (X)"
+        }
     }
 
     var body: some View {
         Button {
             model.cycleLoop()
         } label: {
-            HStack(spacing: 5) {
-                Image(systemName: "repeat")
-                    .symbolEffect(.pulse, isActive: model.loopA != nil && !model.isLoopEnabled)
-                Text(label)
-                    .contentTransition(.numericText())
-            }
-            .font(.system(size: 14, weight: .semibold, design: .rounded))
-            .foregroundStyle(model.isLoopEnabled ? Color.white : Color.primary)
-            .padding(.horizontal, 12)
-            .frame(height: 36)
-            .background {
-                Capsule().fill(model.isLoopEnabled
-                               ? AnyShapeStyle(Color.orange.gradient)
-                               : AnyShapeStyle(Color.white.opacity(model.loopA != nil ? 0.16 : 0.08)))
-            }
-            .contentShape(Capsule())
+            Image(systemName: "repeat")
+                .font(.system(size: size * 0.38, weight: .semibold))
+                .symbolEffect(.pulse, isActive: stateKey == 1)
+                .frame(width: size, height: size)
+                .foregroundStyle(stateKey == 2 ? Color.white : Color.primary)
+                .background {
+                    Circle().fill(stateKey == 2
+                                  ? AnyShapeStyle(Color.orange.gradient)
+                                  : AnyShapeStyle(Color.white.opacity(stateKey == 1 ? 0.18 : 0.08)))
+                }
+                .contentShape(Circle())
         }
         .buttonStyle(BouncyButtonStyle())
-        .animation(Theme.snappy, value: label)
-        .sensoryFeedback(.selection, trigger: label)
-        .accessibilityLabel("A-Bループ")
+        .animation(Theme.snappy, value: stateKey)
+        .sensoryFeedback(.selection, trigger: stateKey)
+        .accessibilityLabel("リピート")
         .accessibilityValue(model.isLoopEnabled ? "オン" : "オフ")
-        .help("A-Bループ（押すたびに A地点 → B地点 → 解除）")
+        .help(helpText)
+    }
+}
+
+/// リピートの状態表示（開始 0:12 ／ 終了 0:20 ／ リピートを解除）
+struct RepeatStatus: View {
+    let model: PlayerModel
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "repeat")
+                .foregroundStyle(.orange)
+            if let a = model.loopA {
+                Text("開始 \(TimeFormat.string(a))")
+            }
+            if let b = model.loopB {
+                Text("終了 \(TimeFormat.string(b))")
+            } else {
+                Text("終了位置を設定してください")
+                    .foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 4)
+            Button("リピートを解除") {
+                model.clearLoop()
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(Theme.accent)
+        }
+        .font(.system(.footnote, design: .rounded).weight(.medium).monospacedDigit())
+        .lineLimit(1)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .background(Capsule().fill(Color.orange.opacity(0.12)))
     }
 }
 

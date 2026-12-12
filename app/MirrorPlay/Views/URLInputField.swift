@@ -15,7 +15,7 @@ struct URLInputField: View {
                 .foregroundStyle(.secondary)
                 .font(prominent ? .title3 : .body)
 
-            TextField("YouTube のURLを貼り付け", text: $text)
+            TextField("YouTubeのURLを入力", text: $text)
                 .textFieldStyle(.plain)
                 .focused(focus)
                 .autocorrectionDisabled()

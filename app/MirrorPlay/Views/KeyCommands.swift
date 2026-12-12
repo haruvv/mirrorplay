@@ -35,10 +35,10 @@ enum PlayerKey: CaseIterable {
         case .mirror: return "左右反転"
         case .slower: return "遅くする"
         case .faster: return "速くする"
-        case .resetSpeed: return "等速に戻す"
-        case .loopA: return "ループ開始点 (A)"
-        case .loopB: return "ループ終了点 (B)"
-        case .clearLoop: return "ループ解除"
+        case .resetSpeed: return "通常の速度に戻す"
+        case .loopA: return "リピートの開始位置"
+        case .loopB: return "リピートの終了位置"
+        case .clearLoop: return "リピートを解除"
         case .help: return "ショートカット一覧"
         }
     }
@@ -220,7 +220,7 @@ struct ShortcutsHelpView: View {
                 }
             }
 
-            Text("動画の上：タップで再生/停止、左右ダブルタップで10秒移動、横にドラッグでシーク")
+            Text("動画をタップすると再生／一時停止、左右をダブルタップすると10秒移動、横にドラッグすると再生位置を変えられます。")
                 .font(.system(.footnote, design: .rounded))
                 .foregroundStyle(.secondary)
         }

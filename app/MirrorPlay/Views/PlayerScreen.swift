@@ -77,7 +77,7 @@ struct PlayerScreen: View {
                         .frame(width: 50, height: 34)
                         .background(Capsule().fill(Color.white.opacity(0.1)))
                 }
-                LoopButton(model: model)
+                LoopButton(model: model, size: 42)
                 Spacer(minLength: 0)
             }
             .frame(width: 64)
