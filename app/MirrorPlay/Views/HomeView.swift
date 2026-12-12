@@ -113,28 +113,53 @@ private struct RecentCard: View {
     }
 }
 
-/// ときどきクルッと反転するロゴ
+/// アプリのロゴ（Web版の icon.svg と同じ形）。ときどきクルッと反転する。
 struct FlippingLogo: View {
     var body: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .fill(LinearGradient(colors: [Color(red: 0.16, green: 0.06, blue: 0.28), Theme.accent],
-                                     startPoint: .topLeading, endPoint: .bottomTrailing))
-                .shadow(color: Theme.accent.opacity(0.45), radius: 20, y: 8)
-            HStack(spacing: 4) {
-                Image(systemName: "play.fill")
-                    .scaleEffect(x: -1)
-                    .opacity(0.5)
-                Capsule().fill(.white.opacity(0.8)).frame(width: 3, height: 40)
-                Image(systemName: "play.fill")
-            }
-            .font(.system(size: 26, weight: .bold))
-            .foregroundStyle(.white)
-            .phaseAnimator([false, true]) { content, flipped in
-                content.rotation3DEffect(.degrees(flipped ? 180 : 0), axis: (x: 0, y: 1, z: 0))
-            } animation: { _ in
-                .spring(response: 0.7, dampingFraction: 0.6).delay(2.2)
+        GeometryReader { geo in
+            let k = geo.size.width / 512
+            ZStack {
+                RoundedRectangle(cornerRadius: 116 * k, style: .continuous)
+                    .fill(LinearGradient(colors: [Theme.accent, Color(red: 1.0, green: 0.541, blue: 0.361)],
+                                         startPoint: .topLeading, endPoint: .bottomTrailing))
+                    .shadow(color: Theme.accent.opacity(0.45), radius: 20, y: 8)
+                ZStack {
+                    LogoTriangle(pointsRight: true)
+                        .fill(.white)
+                        .frame(width: 154 * k, height: 264 * k)
+                        .offset(x: (359 - 256) * k)
+                    LogoTriangle(pointsRight: false)
+                        .stroke(.white, style: StrokeStyle(lineWidth: 34 * k, lineJoin: .round))
+                        .opacity(0.7)
+                        .frame(width: 154 * k, height: 264 * k)
+                        .offset(x: (153 - 256) * k)
+                }
+                .phaseAnimator([false, true]) { content, flipped in
+                    content.rotation3DEffect(.degrees(flipped ? 180 : 0), axis: (x: 0, y: 1, z: 0))
+                } animation: { _ in
+                    .spring(response: 0.7, dampingFraction: 0.6).delay(2.2)
+                }
             }
         }
+        .aspectRatio(1, contentMode: .fit)
+    }
+}
+
+private struct LogoTriangle: Shape {
+    var pointsRight: Bool
+
+    func path(in rect: CGRect) -> Path {
+        var p = Path()
+        if pointsRight {
+            p.move(to: CGPoint(x: rect.minX, y: rect.minY))
+            p.addLine(to: CGPoint(x: rect.maxX, y: rect.midY))
+            p.addLine(to: CGPoint(x: rect.minX, y: rect.maxY))
+        } else {
+            p.move(to: CGPoint(x: rect.maxX, y: rect.minY))
+            p.addLine(to: CGPoint(x: rect.minX, y: rect.midY))
+            p.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY))
+        }
+        p.closeSubpath()
+        return p
     }
 }
